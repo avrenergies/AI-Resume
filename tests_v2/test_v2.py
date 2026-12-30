@@ -263,6 +263,10 @@ def test_review_validation(client):
     assert client.post(f"{API_PREFIX}/review", json={"uid": "nope12345", "fields": base}).status_code == 404
     bad = dict(base, emails=[{"emailAddress": "not-an-email"}])
     assert client.post(f"{API_PREFIX}/review", json={"uid": uid, "fields": bad}).status_code == 422
+    empty_email = dict(base, emails=[])
+    r = client.post(f"{API_PREFIX}/review", json={"uid": uid, "fields": empty_email})
+    assert r.status_code == 200
+    assert r.json()["candidate"]["emails"] == []
     bad = dict(base, pan="WRONG")
     assert client.post(f"{API_PREFIX}/review", json={"uid": uid, "fields": bad}).status_code == 422
     bad = dict(base, fullName="")

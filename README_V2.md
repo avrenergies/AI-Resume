@@ -141,7 +141,7 @@ Dropdown lists. Call once on page load.
   }
 }
 ```
-Required: `fullName`, at least one valid `emails[]`, `jobTitle`. `reviewer` is optional. Response:
+Required: `fullName`, `jobTitle`. `emails` is optional; a provided address must be valid. `reviewer` is optional. Response:
 ```json
 { "ok": true, "reviewId": 17, "uid": "...", "storedIn": "sql", "webhook": "disabled",
   "fieldsTotal": 12, "fieldsChanged": 2, "extractionAccuracyPct": 83,
