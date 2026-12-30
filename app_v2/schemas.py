@@ -78,7 +78,8 @@ class ReviewedFields(BaseModel):
     dateOfBirth: str = Field("", max_length=40)
     # Marital Status: one of /options -> maritalStatuses (Single, Married, Divorced, Widowed, Separated)
     maritalStatus: str = Field("", max_length=40)
-    emails: list[EmailItem] = Field(..., min_length=1)
+    # Optional. An empty list is accepted; any provided address must still be valid.
+    emails: list[EmailItem] = Field(default_factory=list)
     mobileNumbers: list[PhoneItem] = Field(default_factory=list)
     # Division (O&M / Ferro Alloy / Cokeoven ...). The UI makes it required; the API
     # accepts it empty and fills it from the job title when that is unambiguous.

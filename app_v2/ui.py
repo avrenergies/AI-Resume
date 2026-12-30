@@ -147,7 +147,7 @@ const SECTIONS = [
   {title:"CANDIDATE DETAILS", fields:[
     {k:"fullName", label:"Full Name", req:true, type:"text", ph:"Full Name"},
     {k:"surname", label:"Surname", type:"text", ph:"Surname"},
-    {k:"emails", label:"Primary Email", req:true, type:"emails"},
+    {k:"emails", label:"Primary Email", type:"emails"},
     {k:"mobileNumbers", label:"Phone Number", type:"phones"},
   ]},
   {title:"WORK EXPERIENCE", fields:[
@@ -407,7 +407,6 @@ async function submit() {
   if (!REC) return;
   const payload = {uid: REC.uid, fields: readForm(), reviewer: localStorage.getItem("reviewer") || null};
   if (!payload.fields.fullName) { toast("Full Name is required","",true); return; }
-  if (!payload.fields.emails.length) { toast("Primary Email is required","",true); return; }
   if (!payload.fields.division) { toast("Division is required","Pick a division to see its job titles",true); return; }
   if (!payload.fields.jobTitle) { toast("Job Title is required","",true); return; }
   $("submit").disabled = true; $("submitmsg").innerHTML = '<span class="spin"></span> Saving…';
